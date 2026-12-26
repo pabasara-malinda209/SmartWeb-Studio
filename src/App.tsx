@@ -36,8 +36,7 @@ function App() {
       setNotice('Tell us a little about the website you want to create.')
       return
     }
-    const query = encodeURIComponent(prompt.trim())
-    window.location.href = `/builder?prompt=${query}`
+    setNotice('Your idea is ready. The website editor and generation engine are planned for the next milestone.')
   }
 
   return (
