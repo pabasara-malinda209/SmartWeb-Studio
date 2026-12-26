@@ -35,3 +35,8 @@
 /* Editor usability: drag handles and local image uploads */
 .service-edit[draggable="true"]{cursor:grab;transition:opacity .15s,border-color .15s}.service-edit[draggable="true"]:active{cursor:grabbing}.service-edit[draggable="true"]:hover{background:#ffffff05;border-radius:6px}.image-upload-row{display:flex;gap:8px;flex-wrap:wrap}.image-upload-row .secondary-button{font-size:9px}
 @media(max-width:650px){.image-upload-row{display:grid;grid-template-columns:1fr}.image-upload-row .secondary-button{width:100%}}
+
+
+/* Expanded editor controls */
+.section-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.toggle-row{display:flex!important;grid-template-columns:none!important;align-items:center;gap:9px!important;padding:10px 11px;border:1px solid #ffffff18;border-radius:7px;background:#0b1424;color:#dce2ef!important;font-size:10px!important}.toggle-row input{accent-color:#a99aff;width:15px;height:15px}.project-search{align-items:center}.project-search .storage-note{margin:0;white-space:nowrap}.backup-card{align-items:flex-start}.backup-card .editor-actions{margin-top:12px}
+@media(max-width:650px){.section-toggles{grid-template-columns:1fr 1fr}.project-search{flex-wrap:wrap}.backup-card{align-items:flex-start}.backup-card .editor-actions{display:grid;grid-template-columns:1fr}}
