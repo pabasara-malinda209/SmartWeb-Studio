@@ -55,3 +55,7 @@
 /* Design Studio theme presets */
 .theme-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.theme-presets button{display:flex;align-items:center;gap:7px;padding:9px;background:#0b1424;border:1px solid #ffffff1c;border-radius:7px;color:#dce2ef;font-size:9px}.theme-presets button:hover{border-color:#a99aff88}.theme-presets i{width:17px;height:17px;border-radius:50%;box-shadow:0 0 0 2px #ffffff22;flex-shrink:0}
 @media(max-width:650px){.theme-presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Section builder and editor history controls */
+.section-order-list{display:grid;gap:6px;margin:8px 0 14px}.section-order-item{display:flex;align-items:center;gap:8px;padding:7px 9px;background:#0b1424;border:1px solid #ffffff16;border-radius:7px}.section-order-item>span{font-size:9px;color:#9a8bbf;width:20px}.section-order-item>b{flex:1;color:#dce2ef;font-size:10px}.section-order-item button{width:27px;height:26px;border:1px solid #ffffff20;border-radius:5px;background:#ffffff08;color:#dce2ef}.section-order-item button:disabled{opacity:.25;cursor:not-allowed}.history-actions{margin:10px 0}.history-actions button:disabled{opacity:.35;cursor:not-allowed}
