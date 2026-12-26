@@ -30,3 +30,8 @@
 .publish-button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:1px solid #a99aff55;border-radius:7px;background:linear-gradient(100deg,#a99aff22,#6e8cff22);color:#ded8ff;font-size:10px;font-weight:800}
 .preview-reset{display:grid;place-items:center;width:28px;height:27px;border:0;border-radius:5px;background:#ffffff0b;color:#9caac1}
 @media(max-width:650px){.service-edit{gap:4px}.service-edit input{padding:8px}.service-edit button{width:25px}.publish-button{font-size:9px}}
+
+
+/* Editor usability: drag handles and local image uploads */
+.service-edit[draggable="true"]{cursor:grab;transition:opacity .15s,border-color .15s}.service-edit[draggable="true"]:active{cursor:grabbing}.service-edit[draggable="true"]:hover{background:#ffffff05;border-radius:6px}.image-upload-row{display:flex;gap:8px;flex-wrap:wrap}.image-upload-row .secondary-button{font-size:9px}
+@media(max-width:650px){.image-upload-row{display:grid;grid-template-columns:1fr}.image-upload-row .secondary-button{width:100%}}
