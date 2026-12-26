@@ -33,7 +33,7 @@ function siteHtml(s:Site){
 export default function App(){
  const [page,setPage]=useState<Page|'home'>('home'),[prompt,setPrompt]=useState(''),[notice,setNotice]=useState(''),[mobile,setMobile]=useState(false),[site,setSite]=useState<Site>(initial),[generated,setGenerated]=useState(false),[mode,setMode]=useState('desktop'),[projects,setProjects]=useState<Project[]>([]),[active,setActive]=useState(''),[query,setQuery]=useState('')
  const importRef=useRef<HTMLInputElement>(null)
- useEffect(()=>{try{const v=localStorage.getItem('sws-projects-v2');if(v)setProjects(JSON.parse(v))}catch{}},[])
+ useEffect(()=>{try{const current=localStorage.getItem('sws-projects-v2');if(current){setProjects(JSON.parse(current));return}const legacy=localStorage.getItem('sws-projects');if(legacy){const old=JSON.parse(legacy);const migrated:Project[]=old.map((p:any)=>({id:String(p.id||Date.now()+Math.random()),site:{...initial,name:p.name||initial.name,title:p.title||initial.title,subtitle:p.subtitle||initial.subtitle,accent:p.accent||initial.accent},prompt:p.prompt||'',updated:p.updated||'Previously saved'}));setProjects(migrated)}}catch{}},[])
  useEffect(()=>{try{localStorage.setItem('sws-projects-v2',JSON.stringify(projects))}catch{}},[projects])
  const preview=useMemo(()=>siteHtml(site),[site])
  const nav=[['dashboard','Dashboard',Home],['create','Website Builder',WandSparkles],['templates','Templates',LayoutTemplate],['projects','My Projects',FolderKanban],['settings','Settings',Settings]] as const
@@ -41,7 +41,7 @@ export default function App(){
  const save=()=>{const id=active||String(Date.now());setProjects(old=>[{id,site:{...site,services:[...site.services]},prompt,updated:new Date().toLocaleString()},...old.filter(x=>x.id!==id)]);setActive(id);setNotice('Project saved in this browser.')}
  const downloadHtml=()=>{const u=URL.createObjectURL(new Blob([preview],{type:'text/html'}));const a=document.createElement('a');a.href=u;a.download=(site.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'website')+'.html';a.click();URL.revokeObjectURL(u)}
  const downloadZip=async()=>{const zip=new JSZip();zip.file('index.html',preview);zip.file('README.txt','SmartWeb Studio website export\n\nOpen index.html to preview locally. Upload this folder to a static hosting provider to publish.\n');const blob=await zip.generateAsync({type:'blob'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(site.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'website')+'.zip';a.click();URL.revokeObjectURL(url);setNotice('ZIP package downloaded. You can upload it to a static host.')}
- const publish=async()=>{await downloadZip();window.open('https://app.netlify.com/drop','_blank','noopener,noreferrer');setNotice('ZIP downloaded. Netlify Drop opened in a new tab; upload the ZIP there to publish.')}
+ const publish=async()=>{window.open('https://app.netlify.com/drop','_blank','noopener,noreferrer');await downloadZip();setNotice('ZIP downloaded. Netlify Drop opened in a new tab; upload the ZIP there to publish.')}
  const openProject=(p:Project)=>{setSite({...p.site});setPrompt(p.prompt);setActive(p.id);setGenerated(true);setPage('create')}
  const addService=()=>setSite(s=>({...s,services:[...s.services,'New service']}))
  const updateService=(i:number,v:string)=>setSite(s=>({...s,services:s.services.map((x,n)=>n===i?v:x)}))
