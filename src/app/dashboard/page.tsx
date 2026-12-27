@@ -10,6 +10,7 @@ export default async function DashboardPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
+  if (!user.email_confirmed_at) redirect("/verify?email=" + encodeURIComponent(user.email || ""));
   const { data: sites } = await supabase.from("websites").select("id,name,slug,template,status,updated_at").eq("user_id",user.id).order("updated_at",{ascending:false});
   const { data: profile } = await supabase.from("profiles").select("username").eq("id",user.id).single();
   return <main className="studio-shell">
