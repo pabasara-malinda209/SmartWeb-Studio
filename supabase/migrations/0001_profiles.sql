@@ -10,6 +10,11 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
+-- Safe to re-run: remove policies created by an earlier attempt before recreating them.
+drop policy if exists "Profiles are publicly readable" on public.profiles;
+drop policy if exists "Users can insert their own profile" on public.profiles;
+drop policy if exists "Users can update their own profile" on public.profiles;
+
 create policy "Profiles are publicly readable"
   on public.profiles for select
   using (true);
