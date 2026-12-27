@@ -26,8 +26,9 @@ Updated: 2026-12-28
 - Compared 8de93a9 against 4a51cef: the only functional regressions in that commit were the /verify route deletion and the three auth guards above; no other source files were deleted in that commit. Formatting/newline-only changes were also observed in dashboard/editor.
 
 ## Verification status
-- A successful production build has not yet been observed for the recovery commit.
-- Next production build output must include /verify.
+- GitHub Actions production build for recovery commit `8486580994dedabd3821b69147cbb18bdc1d0daa`: **passed** (run `52155100509`).
+- Next.js production route output explicitly lists `ƒ /verify` (dynamic server-rendered route, 1.45 kB; First Load JS 108 kB).
+- The production route list also includes `/`, `/auth/callback`, `/dashboard`, `/dashboard/messages`, `/editor/[siteId]`, `/login`, `/signup`, `/site/[username]`, and `/site/[username]/[slug]`.
 - Live Supabase auth and SMTP delivery have not been tested.
 - OTP form expects 6 digits; Supabase Email OTP length must be set to 6.
 - Supabase Auth rate limits must remain enabled.
