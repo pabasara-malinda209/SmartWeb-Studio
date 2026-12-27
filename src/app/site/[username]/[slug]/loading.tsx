@@ -1,0 +1,3 @@
+export default function Loading() {
+  return <main className="public-site" aria-label="Loading published website" aria-busy="true"><div style={{minHeight:"100vh",padding:"12vh 8%",background:"#111827",color:"#f4f7fc"}}><p style={{opacity:.65}}>SMARTWEB STUDIO</p><div style={{height:14,width:120,background:"#ffffff20",borderRadius:8,marginTop:50}}/><div style={{height:48,width:"min(600px,90%)",background:"#ffffff18",borderRadius:8,marginTop:24}}/><div style={{height:14,width:"min(420px,80%)",background:"#ffffff12",borderRadius:8,marginTop:18}}/><p style={{marginTop:36,opacity:.7}}>Loading website…</p></div></main>;
+}

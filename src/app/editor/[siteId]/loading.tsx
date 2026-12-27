@@ -1,0 +1,3 @@
+export default function Loading() {
+  return <main className="editor-shell" aria-label="Loading editor" aria-busy="true"><header className="editor-topbar"><span className="editor-back">← Dashboard</span><div className="editor-site-title"><b>Loading editor…</b><small>Preparing your workspace</small></div></header><div className="editor-workspace"><aside className="editor-panel"><h3>Blocks</h3><p className="editor-help">Loading your blocks…</p></aside><section className="editor-stage"><div className="device-toolbar">Loading live preview…</div><div className="preview-outer"><div className="website-canvas" style={{minHeight:520,background:"#182233",opacity:.6}}/></div></section><aside className="properties-panel"><h3>Design settings</h3></aside></div></main>;
+}
