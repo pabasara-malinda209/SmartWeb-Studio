@@ -44,7 +44,7 @@ begin
   insert into public.profiles (id, username, full_name)
   values (
     new.id,
-    safe_username || '_' || substr(new.id::text, 1, 5),
+    substr(safe_username, 1, 23) || '_' || substr(new.id::text, 1, 5),
     coalesce(new.raw_user_meta_data ->> 'full_name', '')
   )
   on conflict (id) do nothing;
