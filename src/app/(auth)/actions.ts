@@ -37,7 +37,7 @@ export async function signUp(_previousState: AuthState, formData: FormData): Pro
   const { error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { full_name: fullName, username } },
+    options: { data: { full_name: fullName, username }, emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/auth/callback` },
   });
 
   if (error) {
