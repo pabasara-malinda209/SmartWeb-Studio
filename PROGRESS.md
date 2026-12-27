@@ -8,11 +8,14 @@ Updated: 2026-12-28
 
 ## Current task
 - Task 1: Test and fix sign up, login, logout.
-- Latest main at start: `825cb1a89590c645cbfbde4bb1e3ba236eaead83`.
-- Current status: source review and CI check only; real Supabase auth flow has not yet been tested with a live project/account.
+- Latest main before task-1 code changes: `23f3a7b7ea0e8f25158ad72bd4fab5055ee58839`.
+- Code review: signup validates fields and creates Supabase Auth users; login uses `signInWithPassword`; dashboard checks `getUser`; logout now handles Supabase sign-out errors and login page displays callback/logout status.
+- Testing status: real Supabase signup/login/logout has **not** been tested with a live project/account. CI build is pending for this commit.
 
 ## Files changed in current work
 - `PROGRESS.md` (this file).
+- `src/app/(auth)/actions.ts`
+- `src/app/(auth)/login/page.tsx`
 
 ## Remaining
 - Task 1: finish auth review/fixes and build check.

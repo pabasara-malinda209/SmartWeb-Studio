@@ -49,6 +49,7 @@ export async function signUp(_previousState: AuthState, formData: FormData): Pro
 
 export async function signOut() {
   const supabase = await createClient();
-  await supabase.auth.signOut();
-  redirect("/login");
+  const { error } = await supabase.auth.signOut();
+  if (error) redirect("/login?message=logout-failed");
+  redirect("/login?message=logged-out");
 }
