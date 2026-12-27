@@ -89,3 +89,43 @@ create policy "Owners can delete site media"
     bucket_id = 'site-media'
     and (storage.foldername(name))[1] = auth.uid()::text
   );
+
+
+-- Public contact form submissions. Anonymous visitors can submit only to published sites;
+-- only the owner of a site can read its submissions.
+create table if not exists public.contact_messages (
+  id uuid primary key default gen_random_uuid(),
+  website_id uuid not null references public.websites(id) on delete cascade,
+  sender_name text not null check (char_length(sender_name) between 1 and 100),
+  sender_email text not null check (char_length(sender_email) between 3 and 254),
+  message text not null check (char_length(message) between 1 and 5000),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists contact_messages_website_created_idx
+  on public.contact_messages (website_id, created_at desc);
+
+alter table public.contact_messages enable row level security;
+
+drop policy if exists "Visitors can submit contact messages to published sites" on public.contact_messages;
+create policy "Visitors can submit contact messages to published sites"
+  on public.contact_messages for insert to anon, authenticated
+  with check (
+    exists (
+      select 1 from public.websites
+      where websites.id = website_id and websites.status = 'published'
+    )
+  );
+
+drop policy if exists "Site owners can read contact messages" on public.contact_messages;
+create policy "Site owners can read contact messages"
+  on public.contact_messages for select to authenticated
+  using (
+    exists (
+      select 1 from public.websites
+      where websites.id = website_id and websites.user_id = auth.uid()
+    )
+  );
+
+grant insert on public.contact_messages to anon, authenticated;
+grant select on public.contact_messages to authenticated;
