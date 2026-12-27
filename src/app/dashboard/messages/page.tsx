@@ -10,6 +10,8 @@ export default async function MessagesPage() {
 
   if (!user) redirect("/login");
 
+  const { data: profile } = await supabase.from("profiles").select("username").eq("id", user.id).single();
+
   const { data: messages, error } = await supabase
     .from("contact_messages")
     .select("id, sender_name, sender_email, message, created_at, websites!inner(name, slug)")
@@ -72,7 +74,7 @@ export default async function MessagesPage() {
                   <p style={{ margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere", lineHeight: 1.65 }}>{item.message}</p>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", borderTop: "1px solid var(--line, rgba(127,127,127,.2))", paddingTop: 12 }}>
                     <span style={{ fontSize: 13, opacity: 0.75 }}>Website: {site?.name ?? "Website"}</span>
-                    {site?.slug && <Link href={"/site/" + encodeURIComponent(site.slug)} className="studio-ghost"><ExternalLink size={13} /> Open site</Link>}
+                    {site?.slug && <Link href={"/site/" + encodeURIComponent(profile?.username || user.id) + "/" + encodeURIComponent(site.slug)} className="studio-ghost"><ExternalLink size={13} /> Open site</Link>}
                   </div>
                 </article>
               );
