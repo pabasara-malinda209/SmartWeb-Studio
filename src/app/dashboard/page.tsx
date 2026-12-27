@@ -3,7 +3,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/(auth)/actions";
 import { createWebsite, renameWebsite, duplicateWebsite, deleteWebsite } from "./actions";
-import { Plus, Globe, Pencil, Copy, Trash2, ExternalLink, LayoutTemplate } from "lucide-react";
+import { Plus, Globe, Pencil, Copy, Trash2, ExternalLink, LayoutTemplate, Mail } from "lucide-react";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -12,7 +12,7 @@ export default async function DashboardPage() {
   const { data: sites } = await supabase.from("websites").select("id,name,slug,template,status,updated_at").eq("user_id",user.id).order("updated_at",{ascending:false});
   const { data: profile } = await supabase.from("profiles").select("username").eq("id",user.id).single();
   return <main className="studio-shell">
-    <header className="studio-top"><Link href="/" className="studio-logo"><span>✦</span> SmartWeb <b>Studio</b></Link><div className="studio-user"><span>{user.email}</span><form action={signOut}><button className="studio-ghost">Log out</button></form></div></header>
+    <header className="studio-top"><Link href="/" className="studio-logo"><span>✦</span> SmartWeb <b>Studio</b></Link><div className="studio-user"><Link href="/dashboard/messages" className="studio-ghost"><Mail size={14}/> Messages</Link><span>{user.email}</span><form action={signOut}><button className="studio-ghost">Log out</button></form></div></header>
     <section className="studio-content">
       <div className="studio-heading"><div><p className="studio-kicker">YOUR CREATIVE WORKSPACE</p><h1>Websites</h1><p>ඔබගේ websites සියල්ල එකම තැනකින් කළමනාකරණය කරන්න.</p></div><span className="studio-avatar">{(user.email||"U").slice(0,1).toUpperCase()}</span></div>
       <div className="studio-stats"><div><small>Total websites</small><strong>{sites?.length || 0}</strong></div><div><small>Published</small><strong>{sites?.filter(s=>s.status==="published").length || 0}</strong></div><div><small>Drafts</small><strong>{sites?.filter(s=>s.status==="draft").length || 0}</strong></div></div>
