@@ -2,28 +2,54 @@
 
 Updated: 2026-12-28
 
-## Finished
-- Previous main commit `825cb1a89590c645cbfbde4bb1e3ba236eaead83`: editor feedback, published-site section navigation, delete confirmation, loading screens, CSS cleanup.
-- GitHub Actions production build for that commit: **passed** (run 52152724610).
+## Current priority
+- Task 1: authentication hardening and live verification.
+- Do not start Task 2 or Task 3 until Task 1 is fixed, configured, live-tested, and the user confirms.
 
-## Current task
-- Task 1: Test and fix sign up, login, logout.
-- Latest main before task-1 code changes: `23f3a7b7ea0e8f25158ad72bd4fab5055ee58839`.
-- Code review: signup validates fields and creates Supabase Auth users; login uses `signInWithPassword`; dashboard checks `getUser`; logout now handles Supabase sign-out errors and login page displays callback/logout status.
-- Testing status: real Supabase signup/login/logout has **not** been tested with a live project/account. CI build is pending for this commit.
+## Authentication implementation
+- Gmail-only checks are present in signup form and server action; login is also restricted to Gmail.
+- /verify page accepts the 6-digit OTP through Supabase verifyOtp.
+- Resend code action uses a 60-second client cooldown and generic success response to reduce account enumeration.
+- Signup, login, OTP verification, logout and generic errors are implemented in server actions.
+- Login action refuses unconfirmed users and signs out any returned session.
+- Middleware redirects logged-out users away from /dashboard and /editor to /login.
+- Middleware, dashboard and editor all redirect unverified users to /verify.
+- Before User Created hook SQL is in supabase/migrations/0003_gmail_signup_hook.sql.
+- Supabase hook, SMTP and OTP email template are not configured yet. Keep Confirm email OFF until code, hook, Gmail SMTP and template are ready.
 
-## Files changed in current work
-- `PROGRESS.md` (this file).
-- `src/app/(auth)/actions.ts`
-- `src/app/(auth)/login/page.tsx`
+## Recovery after accidental regression
+- Commit 8de93a9 had removed src/app/verify/page.tsx and the email-confirmation checks in dashboard, editor and middleware.
+- Restored /verify/page.tsx from commit 4a51cef.
+- Restored unverified-user checks in dashboard and editor.
+- Restored middleware authentication redirects for logged-out and unverified users, retaining the later cookie-refresh implementation.
+- Kept later improvements: [.] Gmail form validation, generic resend response, and updated login confirmation text.
+- Compared 8de93a9 against 4a51cef: the only functional regressions in that commit were the /verify route deletion and the three auth guards above; no other source files were deleted in that commit. Formatting/newline-only changes were also observed in dashboard/editor.
 
-## Remaining
-- Task 1: finish auth review/fixes and build check.
+## Verification status
+- A successful production build has not yet been observed for the recovery commit.
+- Next production build output must include /verify.
+- Live Supabase auth and SMTP delivery have not been tested.
+- OTP form expects 6 digits; Supabase Email OTP length must be set to 6.
+- Supabase Auth rate limits must remain enabled.
+
+## Security review notes
+- Existing tables reviewed: profiles, websites, contact_messages. RLS is enabled in the checked migration definitions, but live RLS behavior has not been tested against the user's Supabase project.
+- Storage bucket reviewed: site-media. It is public for published asset reads; write/update/delete policies are scoped to each authenticated user's own folder in the checked migration definitions. Live policy behavior has not been tested.
+- profiles currently has a public SELECT policy exposing profile fields (username, full_name, avatar_url); review before public launch.
+- Two migration files define website/storage policies (0002_website_builder.sql and 0002_websites_and_storage.sql); reconcile migration history before applying more schema changes.
+
+## Prior work
+- Commit 825cb1a89590c645cbfbde4bb1e3ba236eaead83 included editor feedback, published-site section navigation, delete confirmation, loading screens and CSS cleanup.
+- Task 1 real signup/login/logout has not yet been live-tested.
+
+## User safety
+- Never request SMTP App Password or Supabase secrets in chat.
+- User enters the Gmail App Password only inside Supabase.
+- Do not enable Confirm email until the code, hook, Gmail SMTP and template are ready.
+
+## Remaining project backlog
+- Task 1: finish auth configuration and live tests.
 - Task 2: create, rename, duplicate, delete websites.
 - Task 3: editor edit, drag, image upload, save.
 - Task 4: publish, menu links, contact form, messages page.
-- Tasks 5–26: as listed in the project task brief (forgot password through premium/custom-domain planning).
-
-## User actions pending
-- Do not share Supabase secrets or passwords in chat.
-- For live auth verification, user will need to test using their own deployed app and email inbox after code/build checks pass.
+- Then follow the user's original order for remaining B, D, C and E tasks.
