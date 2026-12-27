@@ -41,8 +41,8 @@ export default function HomePage() {
           <button className="icon-button theme-toggle" onClick={() => setDark(!dark)} aria-label="Toggle theme">
             {dark ? <Moon size={17} /> : <Sparkles size={17} />}
           </button>
-          <a className="login-link" href="#get-started">Log in</a>
-          <a className="button button-small button-primary" href="#templates">Get started <ArrowRight size={15} /></a>
+          <a className="login-link" href="/login">Log in</a>
+          <a className="button button-small button-primary" href="/signup">Get started <ArrowRight size={15} /></a>
           <button className="icon-button menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -55,7 +55,7 @@ export default function HomePage() {
           <h1>Make a website.<br /><span>Make it yours.</span></h1>
           <p className="hero-description">A beautiful website starts with an idea. Build, customize and publish yours — all without writing a single line of code.</p>
           <div className="hero-actions">
-            <a className="button button-primary button-large" href="#templates">Create your website <ArrowRight size={17} /></a>
+            <a className="button button-primary button-large" href="/signup">Create your website <ArrowRight size={17} /></a>
             <a className="button button-quiet button-large" href="#how-it-works"><CirclePlay size={18} /> See how it works</a>
           </div>
           <div className="hero-proof">
@@ -117,7 +117,7 @@ export default function HomePage() {
                 </div>
                 <span className="template-number">0{index + 1}</span>
               </div>
-              <div className="template-info"><div><span>{template.type}</span><h3>{template.name}</h3><p>{template.description}</p></div><a href="#get-started" aria-label={"Choose " + template.name + " template"}><ArrowRight size={19} /></a></div>
+              <div className="template-info"><div><span>{template.type}</span><h3>{template.name}</h3><p>{template.description}</p></div><a href="/signup" aria-label={"Choose " + template.name + " template"}><ArrowRight size={19} /></a></div>
             </article>
           ))}
         </div>
@@ -137,7 +137,7 @@ export default function HomePage() {
         <div className="steps-list"><div className="step"><div className="step-number">01</div><div><h3>Choose your starting point</h3><p>Pick a template that fits your idea and start with a layout you love.</p></div><LayoutTemplate size={21} /></div><div className="step"><div className="step-number">02</div><div><h3>Make it yours</h3><p>Add your content, choose your style and arrange each section.</p></div><Palette size={21} /></div><div className="step"><div className="step-number">03</div><div><h3>Publish and share</h3><p>Preview every screen size, then share your website with the world.</p></div><Rocket size={21} /></div></div>
       </section>
 
-      <section className="cta-section section-wrap" id="get-started"><div className="cta-card"><div className="cta-orb" /><div className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>Ready to make<br />something <span>yours?</span></h2><p>Your idea is the hard part. Building the website shouldn't be.</p><a className="button button-primary button-large" href="#templates">Explore templates <ArrowRight size={17} /></a><div className="cta-spark"><Sparkles size={22} /></div></div></section>
+      <section className="cta-section section-wrap" id="get-started"><div className="cta-card"><div className="cta-orb" /><div className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>Ready to make<br />something <span>yours?</span></h2><p>Your idea is the hard part. Building the website shouldn't be.</p><a className="button button-primary button-large" href="/signup">Explore templates <ArrowRight size={17} /></a><div className="cta-spark"><Sparkles size={22} /></div></div></section>
 
       <footer className="footer section-wrap"><a className="brand" href="#"><span className="brand-mark"><Sparkles size={18} /></span><span>smartweb<span className="brand-light">studio</span></span></a><span>© 2026 SmartWeb Studio. Create. Design. Publish.</span><a href="#top">Back to top ↑</a></footer>
     </main>
