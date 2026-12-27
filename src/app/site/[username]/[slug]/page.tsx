@@ -11,7 +11,7 @@ function Block({block,theme,websiteId}:{block:SiteBlock;theme:SiteContent["theme
  case "image":return <img className="public-image" src={safeUrl(c.url)} alt={c.alt||""}/>;
  case "button":return <div className="public-button-wrap"><a href={/^(https?:|mailto:|#)/i.test(c.url||"")?c.url:"#"} className="public-button">{c.label||"Learn more"} ↗</a></div>;
  case "gallery":return <section className="public-gallery"><h2>{c.title}</h2><div>{(c.images||"").split(",").filter(Boolean).map((url,i)=><img key={i} src={safeUrl(url.trim())} alt="Gallery item"/>)}</div></section>;
- case "contact":return <section className="public-contact" id="contact"><h2>{c.title}</h2><a href={"mailto:"+String(c.email||"").replace(/[\r\n]/g,"")}>{c.email}</a></section>;
+ case "contact":return <section className="public-contact" id="contact"><h2>{c.title}</h2><PublicContactForm websiteId={websiteId}/></section>;
  case "footer":return <footer className="public-footer">{c.text}</footer>;
  }
 }
