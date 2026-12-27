@@ -1,0 +1,26 @@
+import { notFound } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import type { SiteContent,SiteBlock } from "@/types/builder";
+function safeUrl(value:string){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.toString():""}catch{return ""}}
+function Block({block,theme}:{block:SiteBlock;theme:SiteContent["theme"]}) {
+ const c=block.content;
+ switch(block.type){
+ case "header":return <header className="public-header"><b>{c.brand}</b><span>{c.links}</span></header>;
+ case "text":return <section className="public-text"><small>{c.eyebrow}</small><h1>{c.title}</h1><p>{c.body}</p></section>;
+ case "image":return <img className="public-image" src={safeUrl(c.url)} alt={c.alt||""}/>;
+ case "button":return <div className="public-button-wrap"><a href={/^(https?:|mailto:|#)/i.test(c.url||"")?c.url:"#"} className="public-button">{c.label||"Learn more"} ↗</a></div>;
+ case "gallery":return <section className="public-gallery"><h2>{c.title}</h2><div>{(c.images||"").split(",").filter(Boolean).map((url,i)=><img key={i} src={safeUrl(url.trim())} alt="Gallery item"/>)}</div></section>;
+ case "contact":return <section className="public-contact" id="contact"><h2>{c.title}</h2><a href={"mailto:"+String(c.email||"").replace(/[\r\n]/g,"")}>{c.email}</a></section>;
+ case "footer":return <footer className="public-footer">{c.text}</footer>;
+ }
+}
+export default async function PublicSite({params}:{params:Promise<{username:string;slug:string}>}) {
+ const {username,slug}=await params;
+ const supabase=await createClient();
+ const {data:profile}=await supabase.from("profiles").select("id").eq("username",username).single();
+ if(!profile) notFound();
+ const {data:site}=await supabase.from("websites").select("name,content,status").eq("user_id",profile.id).eq("slug",slug).eq("status","published").single();
+ if(!site) notFound();
+ const content=site.content as SiteContent;
+ return <main className="public-site" style={{background:content.theme.background,color:content.theme.foreground,fontFamily:content.theme.font}}>{content.blocks.map((b:SiteBlock)=><Block key={b.id} block={b} theme={content.theme}/>)}</main>;
+}
