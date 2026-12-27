@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { SiteContent,SiteBlock } from "@/types/builder";
 import PublicContactForm from "@/components/public/contact-form";
@@ -23,5 +24,5 @@ export default async function PublicSite({params}:{params:Promise<{username:stri
  const {data:site}=await supabase.from("websites").select("id,name,content,status").eq("user_id",profile.id).eq("slug",slug).eq("status","published").single();
  if(!site) notFound();
  const content=site.content as SiteContent;
- return <main className="public-site" style={{background:content.theme.background,color:content.theme.foreground,fontFamily:content.theme.font}}>{content.blocks.map((b:SiteBlock)=><Block key={b.id} block={b} theme={content.theme} websiteId={site.id}/>)}</main>;
+ return <main className="public-site" style={{background:content.theme.background,color:content.theme.foreground,fontFamily:content.theme.font,"--accent":content.theme.accent} as CSSProperties}>{content.blocks.map((b:SiteBlock)=><Block key={b.id} block={b} theme={content.theme} websiteId={site.id}/>)}</main>;
 }
