@@ -42,11 +42,11 @@ function auditSite(s:Site){
   {label:'Search description',ok:s.seoDescription.trim().length>=50&&s.seoDescription.trim().length<=160,detail:'Aim for a useful description between 50 and 160 characters.'},
   {label:'Page title',ok:!!(s.metaTitle||s.name).trim(),detail:'A page title helps search engines and browser tabs identify the site.'},
   {label:'Contact information',ok:!!(s.email.trim()||s.phone.trim()),detail:'Add at least one real contact method.'},
-  {label:'Primary button destination',ok:/^(https?:\\/\\/|mailto:|tel:|#)/i.test(s.buttonUrl||''),detail:'Use a valid https://, mailto:, tel: or page-anchor destination.'},
-  {label:'Social sharing image',ok:/^https?:\\/\\//i.test(s.ogImage||''),detail:'Add a public image URL for richer social previews.'},
-  {label:'Custom domain',ok:/^https?:\\/\\//i.test(s.siteUrl||''),detail:'Add your final website URL after connecting your domain.'},
+  {label:'Primary button destination',ok:/^(https?:\/\/|mailto:|tel:|#)/i.test(s.buttonUrl||''),detail:'Use a valid https://, mailto:, tel: or page-anchor destination.'},
+  {label:'Social sharing image',ok:/^https?:\/\//i.test(s.ogImage||''),detail:'Add a public image URL for richer social previews.'},
+  {label:'Custom domain',ok:/^https?:\/\//i.test(s.siteUrl||''),detail:'Add your final website URL after connecting your domain.'},
   {label:'Hero image',ok:!!s.heroImage.trim(),detail:'An appropriate hero image can improve visual impact.'},
-  {label:'Social profile links',ok:(s.socialLinks||[]).some(x=>/^https?:\\/\\//i.test(x.url)),detail:'Add real social profile URLs if your business uses them.'},
+  {label:'Social profile links',ok:(s.socialLinks||[]).some(x=>/^https?:\/\//i.test(x.url)),detail:'Add real social profile URLs if your business uses them.'},
   {label:'Mobile-ready export',ok:true,detail:'The exported website includes responsive viewport and mobile layout rules.'}
  ];
  return checks;
