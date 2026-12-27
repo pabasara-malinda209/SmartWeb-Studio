@@ -10,7 +10,7 @@ declare
 begin
   signup_email := lower(trim(coalesce(event->'user'->>'email', '')));
 
-  if signup_email !~ '^[a-z0-9._%+-]+@gmail\\.com$' then
+  if signup_email !~ '^[a-z0-9._%+-]+@gmail[.]com$' then
     return jsonb_build_object(
       'error',
       jsonb_build_object(

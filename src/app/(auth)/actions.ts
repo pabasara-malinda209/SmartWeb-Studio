@@ -55,7 +55,7 @@ export async function resendSignupCode(emailValue: string): Promise<{ success: b
   if (!isGmail(email)) return { success: false };
   const supabase = await createClient();
   const { error } = await supabase.auth.resend({ type: "signup", email });
-  return { success: !error };
+  return { success: true };
 }
 
 export async function signOut() {

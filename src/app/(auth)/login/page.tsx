@@ -4,7 +4,7 @@ import { LoginForm } from "@/components/auth/login-form";
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ message?: string }> }) {
   const { message } = await searchParams;
   const statusMessage = message === "confirm-email"
-    ? "Email එක තහවුරු කරන්න. Gmail එකේ ලැබුණු code එක /verify පිටුවේ ඇතුළත් කරන්න."
+    ? "Email verification සම්පූර්ණ කරලා නැවත Login වෙන්න. Email එකේ link එක පරීක්ෂා කරන්න."
     : message === "logged-out"
       ? "ඔබ සාර්ථකව Log out වුණා."
       : message === "logout-failed"
