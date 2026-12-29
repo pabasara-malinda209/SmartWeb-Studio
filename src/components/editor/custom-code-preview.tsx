@@ -1,3 +1,4 @@
+"use client";
 import { buildCustomCodeDocument } from "@/lib/custom-code";
 
 export default function CustomCodePreview({content,title}:{content:Record<string,string>;title:string}) {
