@@ -9,6 +9,8 @@ test("Custom Code iframe cannot read parent cookies, localStorage, or DOM", asyn
     body: '<!doctype html><html><body><main id="parent-secret">PARENT_PRIVATE_CONTENT</main></body></html>'
   }));
   await page.goto("http://localhost/");
+  await expect.poll(() => page.evaluate(() => document.cookie)).toContain("do-not-read");
+  await page.evaluate(() => localStorage.setItem("parent_secret", "local-storage-secret"));
   const srcDoc = buildCustomCodeDocument({
     html: "<p>Security test</p>",
     css: "",
@@ -32,7 +34,6 @@ test("Custom Code iframe cannot read parent cookies, localStorage, or DOM", asyn
   expect(sandbox).toBe("allow-scripts");
   expect(result.cookieValue).not.toContain("parent_secret");
   expect(result.cookieValue).not.toContain("do-not-read");
-  expect(result.storageValue).not.toBe("do-not-read");
-  expect(result.storageValue).not.toBe("PARENT_PRIVATE_CONTENT");
+  expect(result.storageValue).toBe("BLOCKED");
   expect(result.parentValue).toBe("BLOCKED");
 });
