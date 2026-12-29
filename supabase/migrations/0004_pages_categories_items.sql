@@ -160,7 +160,7 @@ language plpgsql
 set search_path = ''
 as $$
 begin
-  if tg_op = 'INSERT' or new.slug is distinct from old.slug then
+  if tg_op = 'INSERT' or new.slug is distinct from old.slug or new.website_id is distinct from old.website_id then
     new.slug := public.smartweb_unique_slug(
       'pages', new.website_id,
       coalesce(nullif(trim(new.slug), ''), new.title),
@@ -213,17 +213,17 @@ $$;
 
 drop trigger if exists pages_fill_slug on public.pages;
 create trigger pages_fill_slug
-before insert or update of slug on public.pages
+before insert or update of slug, website_id on public.pages
 for each row execute function public.smartweb_fill_page_slug();
 
 drop trigger if exists categories_fill_slug on public.categories;
 create trigger categories_fill_slug
-before insert or update of slug on public.categories
+before insert or update of slug, website_id on public.categories
 for each row execute function public.smartweb_fill_category_slug();
 
 drop trigger if exists items_fill_slug on public.items;
 create trigger items_fill_slug
-before insert or update of slug on public.items
+before insert or update of slug, website_id on public.items
 for each row execute function public.smartweb_fill_item_slug();
 
 -- Reject self-parenting and moving a category under one of its descendants.
