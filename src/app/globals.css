@@ -75,3 +75,97 @@
 .custom-code-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#8f9bb0;font-size:10px}
 .custom-code-warning{color:#ffb4a9;font-size:11px;line-height:1.5}
 @media(max-width:650px){.custom-code-frame{height:320px;min-height:320px}.custom-code-editor textarea{min-height:150px;font-size:13px!important}.custom-code-tabs button{font-size:10px}}
+
+
+/* Premium editor refresh — consistent desktop and mobile workspace */
+.editor-shell{
+  background:
+    radial-gradient(ellipse at 50% -25%,rgba(91,116,190,.18),transparent 48%),
+    #080d17;
+  color:#f4f7ff;
+}
+.editor-topbar{
+  height:72px;
+  padding:0 clamp(12px,2.2vw,30px);
+  background:rgba(13,19,31,.96);
+  border-bottom:1px solid rgba(255,255,255,.09);
+  box-shadow:0 8px 28px rgba(0,0,0,.16);
+}
+.editor-back{padding:9px 12px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff08;transition:.2s}
+.editor-back:hover{color:#c4ff9a;border-color:#a5f36b55;background:#a5f36b10}
+.editor-site-title b{font-size:14px;letter-spacing:-.2px}
+.editor-site-title small{font-size:10px}
+.editor-save,.editor-publish{min-height:39px;padding:0 15px;border-radius:9px;font-size:11px;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.editor-save:hover,.editor-publish:hover{transform:translateY(-1px);box-shadow:0 7px 20px #0005}
+.editor-save{background:#1b2638;border-color:#ffffff20}
+.editor-publish{background:linear-gradient(135deg,#b8ff82,#8fdf59);border-color:transparent;color:#14200d}
+.editor-save:disabled,.editor-publish:disabled{opacity:.6;cursor:wait}
+.editor-workspace{grid-template-columns:260px minmax(0,1fr) 285px}
+.editor-panel,.properties-panel{background:rgba(16,24,38,.97);padding:22px 17px;scrollbar-width:thin;scrollbar-color:#39465c transparent}
+.editor-panel{border-right:1px solid #ffffff12}
+.properties-panel{border-left:1px solid #ffffff12}
+.editor-panel h3,.properties-panel h3{font-size:13px;letter-spacing:.15px;color:#f4f7ff}
+.editor-help{font-size:10px;line-height:1.7;color:#8996ad}
+.block-add-grid{gap:8px}
+.block-add-grid button{
+  min-height:39px;padding:9px 8px;border:1px solid #ffffff12;border-radius:9px;
+  background:linear-gradient(145deg,#1b293d,#141e2e);color:#c5cede;font-size:10px;
+  transition:border-color .18s,background .18s,transform .18s;
+}
+.block-add-grid button:hover{border-color:#a5f36b88;background:#a5f36b12;color:#c7ff9f;transform:translateY(-1px)}
+.layer-heading{padding-top:17px;border-top:1px solid #ffffff12}
+.layer-row{min-height:37px;border-radius:8px;font-size:11px}
+.layer-row.active{background:linear-gradient(90deg,#a5f36b20,#a5f36b08);color:#c8ff9f;border-color:#a5f36b45}
+.editor-stage{background:radial-gradient(ellipse at 50% 0%,#17243a 0%,#0b111c 58%)}
+.device-toolbar{height:54px;gap:9px;background:#0d1522;border-bottom:1px solid #ffffff12}
+.device-toolbar button{padding:8px 12px;border:1px solid transparent;border-radius:8px;font-size:10px}
+.device-toolbar button.chosen{background:#a5f36b17;border-color:#a5f36b38;color:#c5ff9a}
+.device-toolbar>span{right:300px}
+.preview-outer{padding:34px clamp(12px,3vw,42px)}
+.website-canvas{border-radius:12px;box-shadow:0 25px 75px #0008;outline:1px solid #ffffff18}
+.properties-panel label{gap:8px;margin:16px 0;color:#b9c5d7;font-size:10px}
+.properties-panel input:not([type=color]),.properties-panel textarea,.properties-panel select{
+  min-height:38px;padding:10px 11px;border:1px solid #ffffff18;border-radius:8px;
+  background:#0b1422;color:#f4f7fc;font-size:12px;transition:border-color .18s,box-shadow .18s;
+}
+.properties-panel textarea{line-height:1.55;resize:vertical}
+.properties-panel input:focus,.properties-panel textarea:focus,.properties-panel select:focus{
+  outline:none;border-color:#a5f36b99;box-shadow:0 0 0 3px #a5f36b16;
+}
+.properties-panel input[type=color]{height:39px;border-radius:8px;background:#0b1422}
+.property-divider{background:#ffffff16;margin:22px 0}
+.delete-block{min-height:37px;border-radius:8px;padding:9px 11px}
+.editor-status{bottom:14px;border:1px solid #a5f36b55;border-radius:12px;background:rgba(13,22,33,.96);backdrop-filter:blur(16px);box-shadow:0 12px 40px #0009;font-size:11px}
+.custom-code-editor textarea{min-height:220px;border:1px solid #ffffff1a;border-radius:9px;background:#080f1b;color:#dce8f5;padding:12px}
+.custom-code-tabs button{border-radius:8px;cursor:pointer;transition:.18s}
+.custom-code-tabs button:hover{border-color:#a5f36b77}
+.custom-code-frame{border-radius:10px;box-shadow:0 8px 24px #0002}
+@media(max-width:1100px){
+  .editor-workspace{grid-template-columns:220px minmax(0,1fr)}
+  .editor-shell .properties-panel{background:rgba(13,20,32,.98);color:#f4f7ff;border-top:2px solid #a5f36b;border-radius:18px 18px 0 0;box-shadow:0 -14px 45px #0009}
+  .editor-shell .properties-panel h3{color:#f4f7ff}
+  .editor-shell .properties-panel label{color:#c2ccdc}
+  .editor-shell .editor-stage,.editor-shell .editor-panel{padding-bottom:42dvh}
+}
+@media(max-width:650px){
+  .editor-shell{min-height:560px}
+  .editor-topbar{height:60px;padding:0 9px;gap:5px}
+  .editor-back{padding:8px 7px}
+  .editor-site-title b{font-size:11px;max-width:105px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .editor-actions{gap:4px}
+  .editor-save,.editor-publish{min-height:35px;padding:0 9px;font-size:9px;gap:5px}
+  .editor-workspace{grid-template-columns:126px minmax(0,1fr)}
+  .editor-panel{padding:13px 8px}
+  .editor-panel h3{font-size:11px}
+  .block-add-grid{gap:6px}
+  .block-add-grid button{min-height:35px;font-size:9px;justify-content:flex-start}
+  .layer-row{padding:8px 5px;font-size:9px;gap:5px}
+  .device-toolbar{height:44px}
+  .preview-outer{padding:12px 7px}
+  .editor-shell .properties-panel{height:40dvh;padding:13px 13px calc(13px + env(safe-area-inset-bottom))}
+  .editor-shell .editor-stage,.editor-shell .editor-panel{padding-bottom:43dvh}
+  .editor-status{bottom:calc(40dvh + 8px);font-size:10px;padding:8px 11px}
+}
+@media(min-width:1001px){
+  .editor-shell .properties-panel{display:block;position:static;height:auto;box-shadow:none;border-radius:0}
+}
