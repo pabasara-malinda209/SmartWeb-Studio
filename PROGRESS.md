@@ -54,3 +54,12 @@ Updated: 2026-12-28
 - Task 3: editor edit, drag, image upload, save.
 - Task 4: publish, menu links, contact form, messages page.
 - Then follow the user's original order for remaining B, D, C and E tasks.
+
+
+## Custom Code block implementation
+- Added as a native editor block connected to Add Block, layer selection, Save and Publish.
+- HTML, CSS and JavaScript are stored in the existing websites.content JSON; no database migration is required.
+- Preview and published rendering use srcDoc in an iframe with sandbox="allow-scripts" only; allow-same-origin is never enabled.
+- Per-field size limit: 50 KiB; combined limit: 150 KiB. Server-side validation rejects oversized code.
+- Automated Playwright browser security test checks that the sandboxed code cannot read the parent cookie, localStorage, or parent DOM.
+- Existing non-Custom-Code block save handling remains unchanged.

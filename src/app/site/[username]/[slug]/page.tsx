@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { SiteContent,SiteBlock } from "@/types/builder";
 import PublicContactForm from "@/components/public/contact-form";
+import CustomCodePreview from "@/components/editor/custom-code-preview";
 function safeUrl(value:string){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.toString():""}catch{return ""}}
 function Block({block,theme,websiteId,sectionId}:{block:SiteBlock;theme:SiteContent["theme"];websiteId:string;sectionId?:string}) {
  const c=block.content;
@@ -14,6 +15,7 @@ function Block({block,theme,websiteId,sectionId}:{block:SiteBlock;theme:SiteCont
  case "gallery":return <section className="public-gallery"><h2>{c.title}</h2><div>{(c.images||"").split(",").filter(Boolean).map((url,i)=><img key={i} src={safeUrl(url.trim())} alt="Gallery item"/>)}</div></section>;
  case "contact":return <section className="public-contact" id="contact"><h2>{c.title}</h2><PublicContactForm websiteId={websiteId}/></section>;
  case "footer":return <footer className="public-footer">{c.text}</footer>;
+ case "customCode":return <CustomCodePreview content={c} title="Custom website content"/>;
  }
 }
 export default async function PublicSite({params}:{params:Promise<{username:string;slug:string}>}) {

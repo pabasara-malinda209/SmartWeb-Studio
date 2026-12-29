@@ -1,4 +1,4 @@
-export type BlockType = "header" | "text" | "image" | "button" | "gallery" | "contact" | "footer";
+export type BlockType = "header" | "text" | "image" | "button" | "gallery" | "contact" | "footer" | "customCode";
 export type SiteBlock = {
   id: string;
   type: BlockType;

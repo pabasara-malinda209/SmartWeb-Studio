@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { makeTemplate, safeSlug, cleanText } from "@/lib/builder";
 import type { SiteContent } from "@/types/builder";
+import { getCustomCodeBytes, CUSTOM_CODE_FIELD_LIMIT, CUSTOM_CODE_TOTAL_LIMIT } from "@/lib/custom-code";
 
 async function userOrRedirect() {
   const supabase = await createClient();
@@ -62,11 +63,26 @@ export async function saveWebsite(id: string, content: SiteContent) {
       accent: /^#[0-9a-f]{6}$/i.test(content.theme?.accent || "") ? content.theme.accent : "#5b8068",
       font: ["Arial","Georgia","Verdana","Tahoma","Trebuchet MS"].includes(content.theme?.font) ? content.theme.font : "Arial"
     },
-    blocks: content.blocks.map((b) => ({
-      id: String(b.id).slice(0,80),
-      type: ["header","text","image","button","gallery","contact","footer"].includes(b.type) ? b.type : "text",
-      content: Object.fromEntries(Object.entries(b.content || {}).slice(0,20).map(([k,v]) => [k,cleanText(v,3000)]))
-    }))
+    blocks: content.blocks.map((b) => {
+      const id = String(b.id).slice(0,80);
+      if (b.type === "customCode") {
+        const code = {
+          html: String(b.content?.html ?? ""),
+          css: String(b.content?.css ?? ""),
+          js: String(b.content?.js ?? "")
+        };
+        const sizes = Object.values(code).map(getCustomCodeBytes);
+        if (sizes.some((size) => size > CUSTOM_CODE_FIELD_LIMIT) || sizes.reduce((sum,size)=>sum+size,0) > CUSTOM_CODE_TOTAL_LIMIT) {
+          throw new Error("Custom Code is too large. Keep each editor under 50 KB and the total under 150 KB.");
+        }
+        return { id, type: "customCode" as const, content: code };
+      }
+      return {
+        id,
+        type: ["header","text","image","button","gallery","contact","footer"].includes(b.type) ? b.type : "text",
+        content: Object.fromEntries(Object.entries(b.content || {}).slice(0,20).map(([k,v]) => [k,cleanText(v,3000)]))
+      };
+    })
   };
   const { error } = await supabase.from("websites").update({content:safeContent,updated_at:new Date().toISOString()}).eq("id",id).eq("user_id",user.id);
   if (error) throw new Error(error.message);

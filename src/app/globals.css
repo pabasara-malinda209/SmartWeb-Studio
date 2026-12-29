@@ -63,3 +63,15 @@
 
 /* Persistent editor feedback */
 .editor-status{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:11px 15px;border:1px solid #a5f36b55;border-radius:10px;background:#111827;color:#eaf4e3;box-shadow:0 8px 30px #0008;font-size:12px;text-align:center}.editor-status a{color:#baf68e;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+
+
+/* Isolated Custom Code block */
+.custom-code-frame{display:block;width:100%;min-height:420px;height:420px;border:1px solid #d7dce5;border-radius:8px;background:#fff}
+.custom-code-editor{display:grid;gap:12px;margin-top:12px}
+.custom-code-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.custom-code-tabs button{min-height:38px;border:1px solid #ffffff20;border-radius:7px;background:#0a111e;color:#cbd5e1;font-size:11px;font-weight:700}
+.custom-code-tabs button[aria-pressed="true"]{border-color:#a5f36b;color:#baf68e;background:#a5f36b14}
+.custom-code-editor textarea{width:100%;min-height:190px;resize:vertical;white-space:pre;tab-size:2;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace!important;text-transform:none!important;overflow:auto}
+.custom-code-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#8f9bb0;font-size:10px}
+.custom-code-warning{color:#ffb4a9;font-size:11px;line-height:1.5}
+@media(max-width:650px){.custom-code-frame{height:320px;min-height:320px}.custom-code-editor textarea{min-height:150px;font-size:13px!important}.custom-code-tabs button{font-size:10px}}
