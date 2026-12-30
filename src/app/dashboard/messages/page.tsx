@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Mail, MessageSquare, ExternalLink } from "lucide-react";
+import { ArrowLeft, Mail, MessageSquare, ExternalLink, Globe, Plus, User, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/(auth)/actions";
 
@@ -82,6 +82,7 @@ export default async function MessagesPage() {
           </div>
         )}
       </section>
+      <nav className="studio-bottom-nav" aria-label="Dashboard navigation"><Link href="/dashboard"><Globe size={18}/>Websites</Link><Link href="/dashboard/create"><Plus size={18}/>Create</Link><Link className="active" href="/dashboard/messages"><Mail size={18}/>Messages</Link><Link href="/dashboard/account"><User size={18}/>Account</Link><form action={signOut}><button type="submit"><LogOut size={18}/>Log out</button></form></nav>
     </main>
   );
 }
