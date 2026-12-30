@@ -63,3 +63,17 @@ Updated: 2026-12-28
 - Per-field size limit: 50 KiB; combined limit: 150 KiB. Server-side validation rejects oversized code.
 - Automated Playwright browser security test checks that the sandboxed code cannot read the parent cookie, localStorage, or parent DOM.
 - Existing non-Custom-Code block save handling remains unchanged.
+
+
+## Full interface redesign (2026-12-31)
+- Created a redesign branch: `redesign/clean-mobile-workspace`; existing `main` was not overwritten.
+- Reworked the Home page into a short hero with one primary Create your website action and four dedicated navigation cards: Templates, Features, How it works and Help. Added separate pages for those four sections.
+- Updated the shared visual system toward a blue/white palette, Noto Sans Sinhala typography, consistent cards/buttons, responsive spacing and phone layouts.
+- Added persistent global light/dark theme control for app screens; Home also has its own theme control.
+- Login and Signup keep their existing server actions, Gmail validation, OTP and verification flow; styling is updated through shared CSS.
+- Dashboard keeps website create/edit/rename/duplicate/delete, Messages and sign-out actions. Added dedicated Create and Account screens and a dashboard navigation bar for Websites, Create, Messages, Account and Log out.
+- Editor keeps existing block editing, drag reorder, image upload, Save, Publish and Custom Code. Added Pages, Categories, Items, Design, Settings and Publish tabs; only one focused section is shown. Categories and Items tabs currently show an honest not-ready state because category/item management UI is not implemented yet; no fake action buttons were added.
+- Public client websites retain existing published block rendering and contact form. Category/item public navigation has not been implemented yet, so no non-working category buttons are displayed.
+- Existing database schema, auth actions, website content shape and published URL behavior were not intentionally changed.
+- Build and automated tests: pending GitHub Actions run for this redesign branch/PR. Do not call this redesign verified until CI completes successfully.
+- Deployment: no Netlify or Cloudflare deployment was triggered.
