@@ -302,3 +302,10 @@ html[data-theme="dark"] .studio-ghost,html[data-theme="dark"] .studio-icon,html[
 html[data-theme="dark"] .editor-tabs button.active{background:#2457d6;color:#fff}
 html[data-theme="dark"] .studio-bottom-nav .active{background:#253d67;color:#9dbdff}
 html[data-theme="dark"] .sw-global-theme{background:#1b2a43;color:#a9c5ff;border-color:#344865}
+
+/* Dashboard navigation is available on desktop and remains thumb-friendly on phones */
+.studio-bottom-nav{display:flex;position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);align-items:center;justify-content:center;gap:6px;padding:8px;background:#fff;border:1px solid var(--sw-line);border-radius:16px;box-shadow:0 12px 40px #13254a24}
+.studio-bottom-nav a,.studio-bottom-nav button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 14px;border:0;border-radius:10px;background:transparent;color:var(--sw-muted);font-size:12px;font-weight:700;white-space:nowrap}
+.studio-bottom-nav .active{background:#edf3ff;color:var(--sw-blue)}
+.studio-bottom-nav form{margin:0}
+@media(max-width:640px){.editor-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.editor-tabs button{min-width:0;padding:8px 4px;font-size:12px}.studio-bottom-nav{left:8px;right:8px;bottom:8px;transform:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px}.studio-bottom-nav a,.studio-bottom-nav button{min-height:48px;padding:4px 1px;display:grid;justify-items:center;gap:3px;font-size:9px}.studio-bottom-nav form{min-width:0}.studio-bottom-nav form button{width:100%}}
