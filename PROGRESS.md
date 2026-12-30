@@ -83,3 +83,5 @@ Updated: 2026-12-28
 - Added `redesign-preview/index.html` as a separate, self-contained responsive design showcase for Home, Login/Signup, Dashboard, Editor and Client Website screens.
 - This is a visual preview only. Its sample forms and editor controls are not connected to Supabase or the production editor; the existing application and features are unchanged by this preview file.
 - The preview is committed on `redesign/clean-mobile-workspace`; it is not yet deployed. To serve it through the Next.js app it will be available at `/redesign-preview/` after that branch is deployed. A separate Netlify site can also use the repository folder `redesign-preview` as its publish directory with no build command, if configured as a separate site.
+
+- Added `.github/workflows/redesign-preview-pages.yml` to deploy only the standalone `redesign-preview/` folder to GitHub Pages when that folder changes. This is isolated from the existing Netlify production deployment. First deployment still depends on GitHub Pages being enabled for the repository with the source set to GitHub Actions; deployment status must be checked before sharing a live URL.
