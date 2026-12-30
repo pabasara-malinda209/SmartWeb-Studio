@@ -63,3 +63,25 @@ Updated: 2026-12-28
 - Per-field size limit: 50 KiB; combined limit: 150 KiB. Server-side validation rejects oversized code.
 - Automated Playwright browser security test checks that the sandboxed code cannot read the parent cookie, localStorage, or parent DOM.
 - Existing non-Custom-Code block save handling remains unchanged.
+
+
+## Full interface redesign (2026-12-31)
+- Created a redesign branch: `redesign/clean-mobile-workspace`; existing `main` was not overwritten.
+- Reworked the Home page into a short hero with one primary Create your website action and four dedicated navigation cards: Templates, Features, How it works and Help. Added separate pages for those four sections.
+- Updated the shared visual system toward a blue/white palette, Noto Sans Sinhala typography, consistent cards/buttons, responsive spacing and phone layouts.
+- Added persistent global light/dark theme control for app screens; Home also has its own theme control.
+- Login and Signup keep their existing server actions, Gmail validation, OTP and verification flow; styling is updated through shared CSS.
+- Dashboard keeps website create/edit/rename/duplicate/delete, Messages and sign-out actions. Added dedicated Create and Account screens and a dashboard navigation bar for Websites, Create, Messages, Account and Log out.
+- Editor keeps existing block editing, drag reorder, image upload, Save, Publish and Custom Code. Added Pages, Categories, Items, Design, Settings and Publish tabs; only one focused section is shown. Categories and Items tabs currently show an honest not-ready state because category/item management UI is not implemented yet; no fake action buttons were added.
+- Public client websites retain existing published block rendering and contact form. Category/item public navigation has not been implemented yet, so no non-working category buttons are displayed.
+- Existing database schema, auth actions, website content shape and published URL behavior were not intentionally changed.
+- Build and automated tests: pending GitHub Actions run for this redesign branch/PR. Do not call this redesign verified until CI completes successfully.
+- Deployment: no Netlify or Cloudflare deployment was triggered.
+
+
+## Standalone redesign preview (2026-12-31)
+- Added `redesign-preview/index.html` as a separate, self-contained responsive design showcase for Home, Login/Signup, Dashboard, Editor and Client Website screens.
+- This is a visual preview only. Its sample forms and editor controls are not connected to Supabase or the production editor; the existing application and features are unchanged by this preview file.
+- The preview is committed on `redesign/clean-mobile-workspace`; it is not yet deployed. To serve it through the Next.js app it will be available at `/redesign-preview/` after that branch is deployed. A separate Netlify site can also use the repository folder `redesign-preview` as its publish directory with no build command, if configured as a separate site.
+
+- Added `.github/workflows/redesign-preview-pages.yml` to deploy only the standalone `redesign-preview/` folder to GitHub Pages when that folder changes. This is isolated from the existing Netlify production deployment. First deployment still depends on GitHub Pages being enabled for the repository with the source set to GitHub Actions; deployment status must be checked before sharing a live URL.
