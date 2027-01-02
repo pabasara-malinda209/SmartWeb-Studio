@@ -183,6 +183,8 @@
 }
 
 
+html.light-mode{color-scheme:light}
+
 /* SmartWeb Studio shared design system and responsive navigation */
 html{scroll-padding-top:88px}
 body{font-family:var(--font-body),sans-serif}
