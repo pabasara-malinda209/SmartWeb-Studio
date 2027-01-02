@@ -7,9 +7,9 @@ import { ArrowRight, Menu, Moon, Sparkles, Sun, X } from "lucide-react";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Templates", href: "/#templates" },
-  { label: "Features", href: "/#features" },
-  { label: "How it works", href: "/#how-it-works" },
+  { label: "Templates", href: "/templates" },
+  { label: "Features", href: "/features" },
+  { label: "How it works", href: "/how-it-works" },
   { label: "Help", href: "/help" },
 ];
 

@@ -221,3 +221,16 @@ Status meanings: **Done and tested** = implementation and relevant test evidence
 - The latest GitHub Actions run must finish successfully before Stage 1 can be called build-verified. Automated CI is not a substitute for the user's phone review.
 - Stage 1 phone test: open the PR preview on a phone; check the header menu opens/closes, Escape closes it where a keyboard is available, all menu links navigate, theme toggle changes and persists after refresh, and there is no sideways page scrolling at narrow width. Check the home page in both themes.
 - Stage 1 remains unmerged and undeployed. Do not proceed to Stage 2 until the user confirms Stage 1 with “හරි”.
+
+
+### Stage 2 — public pages (implementation submitted; verification pending)
+- User explicitly approved starting Stage 2 on 2027-01-03. Stage 2 work is on a separate branch based on the unmerged Stage 1 branch; PR must target Stage 1 branch, not main.
+- Replaced the crowded homepage with a short hero, one primary “Create your website” action, and four separate destination cards.
+- Added dedicated public routes: /templates, /features, /how-it-works and /help. Updated the shared header to link to those routes.
+- Added /privacy-policy and /terms starter pages. The operator must review and complete these legal drafts before commercial public launch.
+- Added custom not-found and error boundaries with safe, non-technical messages.
+- Added a shared public footer with navigation to public information and legal pages.
+- The Templates page describes restaurant, salon, shop, tuition class and small-business categories. It does not claim one-click template selection or preview import exists; those are not implemented yet.
+- No Supabase schema, authentication actions, account data, existing editor or publishing logic were changed.
+- Stage 2 is not yet marked tested: check mobile/desktop layout, all public links, light/dark mode, error/404 pages and existing login/signup navigation after CI.
+- No merge or production deployment is authorised.
