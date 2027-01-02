@@ -168,12 +168,12 @@ Status meanings: **Done and tested** = implementation and relevant test evidence
 - Noto Sans Sinhala and Manrope loaded with next/font in src/app/layout.tsx.
 - Shared blue design tokens and responsive navigation styles added in src/app/globals.css.
 - Shared marketing header and phone slide-out menu added in src/components/site-header.tsx.
-- Theme toggle control is present on the homepage.
+- Theme toggle control is connected to a shared app-level ThemeProvider; selected light/dark mode persists in localStorage across route changes and refreshes.
 - Existing app features, auth actions and database files were not intentionally changed in Stage 1.
 - GitHub Actions run 53304572060 passed TypeScript, production build and Custom Code iframe security tests for commit 32b3a219.
 
 **Missing / not yet meeting the full specification:**
-- The theme toggle currently changes local homepage state only; a shared/persistent light-dark theme across public pages, dashboard and editor is not established.
+- Shared theme state is now provided at the root and persists across routes. Some legacy dashboard/editor/client-site components still use hard-coded dark colors, so complete visual parity in those screens remains for their own stages.
 - The homepage still contains the full templates, features, how-it-works and CTA sections. These need to become separate public pages in Stage 2; current menu anchors are not separate pages.
 - The Templates menu currently points to a homepage anchor, not a dedicated Templates page.
 - The Stage 1 changes do not establish a single consistent design system across existing dashboard, editor, auth and client-site screens; those screens need a stage-by-stage audit and alignment.
@@ -185,7 +185,7 @@ Status meanings: **Done and tested** = implementation and relevant test evidence
 - Stage 1 has not been approved by the user and must remain unmerged.
 
 **Stage 1 verification and deployment status:**
-- GitHub Actions run 53304572060: passed for the Stage 1 code commit.
+- GitHub Actions run 53304572060 passed for the earlier Stage 1 code commit. A fresh CI run is required for the shared-theme follow-up commits.
 - Netlify Deploy Preview comments show previews for PR #2, including https://deploy-preview-2--ksoxoaoxoso.netlify.app, https://deploy-preview-2--mellifluous-brioche-b2e257.netlify.app, and https://deploy-preview-2--neon-speculoos-4c4670.netlify.app. These are preview URLs, not production deployments.
 - Cloudflare PR build for commit 624fe52 reported Failed / Not deployed. Do not claim a Cloudflare preview exists.
 - PR #2 remains open and must not be merged or deployed to production without the user's explicit permission.
@@ -196,3 +196,11 @@ Status meanings: **Done and tested** = implementation and relevant test evidence
 - Existing block editing, drag-and-drop and sandboxed Custom Code are required to be preserved and regression-tested in Stage 5.
 - Later-only items explicitly excluded from current implementation: custom domains, online orders, online payments and paid plans.
 - Never merge a stage or deploy production without the user's explicit permission.
+
+
+### Stage 1 follow-up — shared theme
+- Added `src/components/theme-provider.tsx` and mounted it in `src/app/layout.tsx`.
+- The homepage and shared header now use the same theme state; light/dark choice is persisted as `smartweb-theme` in browser localStorage.
+- Added the light browser color-scheme declaration. This does not change authentication, database data, or existing editor functionality.
+- The shared theme foundation is now global, but full visual light-mode parity for legacy dashboard/editor/client-site screens remains to be checked and aligned in their respective stages.
+- Awaiting CI for the follow-up code commits and the user's phone review. Do not merge or deploy.
