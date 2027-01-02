@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import SiteHeader from "@/components/site-header";
 import {
   ArrowRight, Check, ChevronDown, CirclePlay, Code2, Globe2, LayoutTemplate,
-  Monitor, Moon, MousePointer2, Palette, Rocket, ShieldCheck, Smartphone,
+  Monitor, MousePointer2, Palette, Rocket, ShieldCheck, Smartphone,
   Sparkles, Tablet, WandSparkles, Zap
 } from "lucide-react";
 
@@ -22,12 +21,11 @@ const features = [
 ];
 
 export default function HomePage() {
-  const [dark, setDark] = useState(true);
   return (
-    <main className={dark ? "app-shell" : "app-shell light-mode"}>
+    <main className="app-shell">
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
-      <SiteHeader dark={dark} onToggleTheme={() => setDark(!dark)} />
+      <SiteHeader />
 
       <section className="hero section-wrap">
         <div className="hero-copy">
