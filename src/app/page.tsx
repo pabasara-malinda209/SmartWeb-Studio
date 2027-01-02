@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import SiteHeader from "@/components/site-header";
 import {
   ArrowRight, Check, ChevronDown, CirclePlay, Code2, Globe2, LayoutTemplate,
-  Menu, Monitor, Moon, MousePointer2, Palette, Rocket, ShieldCheck, Smartphone,
-  Sparkles, Tablet, WandSparkles, X, Zap
+  Monitor, MousePointer2, Palette, Rocket, ShieldCheck, Smartphone,
+  Sparkles, Tablet, WandSparkles, Zap
 } from "lucide-react";
 
 const templates = [
@@ -21,33 +21,11 @@ const features = [
 ];
 
 export default function HomePage() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [dark, setDark] = useState(true);
   return (
-    <main className={dark ? "app-shell" : "app-shell light-mode"}>
+    <main className="app-shell">
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
-      <header className="topbar">
-        <a className="brand" href="#" aria-label="SmartWeb Studio home">
-          <span className="brand-mark"><Sparkles size={19} strokeWidth={2.4} /></span>
-          <span>smartweb<span className="brand-light">studio</span></span>
-        </a>
-        <nav className={mobileOpen ? "nav-links nav-open" : "nav-links"}>
-          <a href="#templates" onClick={() => setMobileOpen(false)}>Templates</a>
-          <a href="#features" onClick={() => setMobileOpen(false)}>Features</a>
-          <a href="#how-it-works" onClick={() => setMobileOpen(false)}>How it works</a>
-        </nav>
-        <div className="nav-actions">
-          <button className="icon-button theme-toggle" onClick={() => setDark(!dark)} aria-label="Toggle theme">
-            {dark ? <Moon size={17} /> : <Sparkles size={17} />}
-          </button>
-          <a className="login-link" href="/login">Log in</a>
-          <a className="button button-small button-primary" href="/signup">Get started <ArrowRight size={15} /></a>
-          <button className="icon-button menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="hero section-wrap">
         <div className="hero-copy">
