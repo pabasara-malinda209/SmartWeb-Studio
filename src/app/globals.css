@@ -226,3 +226,67 @@ a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
   .site-brand-mark{width:34px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Shared interaction and responsive foundations */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --focus-ring: 0 0 0 3px rgba(21, 94, 239, .28);
+}
+html, body {
+  width: 100%;
+  max-width: 100%;
+}
+body {
+  min-width: 320px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea {
+  font: inherit;
+}
+button, a, input, select, textarea, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(button, a, input, select, textarea, [role="button"]):focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+:where(button, .button, .site-theme-button, .site-menu-button, .site-start-button) {
+  touch-action: manipulation;
+}
+button:disabled, [aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .58;
+}
+img, video, iframe, canvas, svg {
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .section-wrap, .topbar {
+    width: min(100% - 32px, 1180px);
+  }
+  .site-header {
+    width: min(100% - 32px, 1180px);
+  }
+  .site-theme-button, .site-menu-button {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button, input, select, textarea) {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 160ms;
+    transition-timing-function: ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
