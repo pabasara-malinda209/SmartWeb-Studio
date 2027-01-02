@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useTheme } from "@/components/theme-provider";
 import { ArrowRight, Menu, Moon, Sparkles, Sun, X } from "lucide-react";
 
 const links = [
@@ -12,14 +13,9 @@ const links = [
   { label: "Help", href: "/help" },
 ];
 
-export default function SiteHeader({
-  dark,
-  onToggleTheme,
-}: {
-  dark: boolean;
-  onToggleTheme: () => void;
-}) {
+export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const { dark, toggleTheme } = useTheme();
 
   useEffect(() => {
     if (!open) return;
@@ -45,7 +41,7 @@ export default function SiteHeader({
         </nav>
 
         <div className="site-header-actions">
-          <button className="site-theme-button" type="button" onClick={onToggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
+          <button className="site-theme-button" type="button" onClick={toggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <Link className="site-login-link" href="/login">Log in</Link>
