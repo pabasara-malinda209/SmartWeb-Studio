@@ -204,3 +204,10 @@ Status meanings: **Done and tested** = implementation and relevant test evidence
 - Added the light browser color-scheme declaration. This does not change authentication, database data, or existing editor functionality.
 - The shared theme foundation is now global, but full visual light-mode parity for legacy dashboard/editor/client-site screens remains to be checked and aligned in their respective stages.
 - Awaiting CI for the follow-up code commits and the user's phone review. Do not merge or deploy.
+
+### Stage 1 verification correction — 2027-01-03
+- Latest PR head checked: `26cb2fc96ca7d4fdea2cc42fe3428757caddc89a`.
+- GitHub Actions run `53340867644` completed successfully for this exact PR head (SmartWeb Studio CI).
+- The earlier notes saying the follow-up CI was still pending are superseded by this result.
+- The Stage 1 implementation is present in PR #2 and remains unmerged. The successful CI verifies automated checks only; it does not replace real-device phone review.
+- Stage 1 gaps remain as listed in the audit above. Dedicated public pages belong to Stage 2; dashboard/editor/client-site visual alignment and their states belong to their respective later stages.
