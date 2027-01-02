@@ -1,6 +1,6 @@
 # SmartWeb Studio — Progress
 
-Updated: 2026-12-28
+Updated: 2027-01-03
 
 ## Current priority
 - Task 1: authentication hardening and live verification.
@@ -211,3 +211,13 @@ Status meanings: **Done and tested** = implementation and relevant test evidence
 - The earlier notes saying the follow-up CI was still pending are superseded by this result.
 - The Stage 1 implementation is present in PR #2 and remains unmerged. The successful CI verifies automated checks only; it does not replace real-device phone review.
 - Stage 1 gaps remain as listed in the audit above. Dedicated public pages belong to Stage 2; dashboard/editor/client-site visual alignment and their states belong to their respective later stages.
+
+
+### Stage 1 implementation follow-up — 2027-01-03
+- Added semantic shared surface, border, text, accent and control-height tokens for the design system.
+- Added complete light-mode token values for the shared design tokens; the existing persisted theme toggle remains the theme controller.
+- Added responsive overflow protection and 44px minimum mobile control targets, plus consistent disabled-control behaviour and keyboard focus treatment.
+- Latest implementation commits: `47e3c4f0954203a885adb380fb9193f157293472` and `3170026fdad72d829b61c6eff454de436f3f9f6b`.
+- The latest GitHub Actions run must finish successfully before Stage 1 can be called build-verified. Automated CI is not a substitute for the user's phone review.
+- Stage 1 phone test: open the PR preview on a phone; check the header menu opens/closes, Escape closes it where a keyboard is available, all menu links navigate, theme toggle changes and persists after refresh, and there is no sideways page scrolling at narrow width. Check the home page in both themes.
+- Stage 1 remains unmerged and undeployed. Do not proceed to Stage 2 until the user confirms Stage 1 with “හරි”.
