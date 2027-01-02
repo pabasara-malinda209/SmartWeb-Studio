@@ -71,5 +71,16 @@ Updated: 2026-12-28
 - Added shared responsive marketing navigation with desktop links and a phone slide-out menu.
 - Added Next.js local font loading for Noto Sans Sinhala and Manrope.
 - Began the shared blue design tokens and responsive navigation styles.
-- Build and typecheck are not yet verified. Run the repository CI before marking Stage 1 ready.
+- GitHub Actions run `53304572060` passed: dependency install, Chromium setup, Custom Code iframe security tests, TypeScript and production build.
+- Stage 1 is awaiting phone review; PR #2 remains open and must not be merged without user approval.
 - No changes to Supabase data, authentication actions, or production deployment.
+
+## Additional launch requirements confirmed by user
+- Add logo image upload, complete light/dark mode, delete confirmations, auto-save, spam/rate limits, database and Storage backup plan, and custom 404/error pages.
+- Keep logo upload separate from existing website image upload; validate image type/size and use the existing private ownership-safe Storage path/policies.
+- Before Stage 5 (Editor), inspect the live Supabase migration history and compare it with repository migrations; do not apply or repair migrations without explicit approval.
+- Before Stage 5, back up database data/schema and Storage objects, then run two-user RLS isolation tests proving User A cannot read/update/delete User B's records and visitors can read only published site content. Record test evidence; never use production data destructively.
+- Explain and confirm a restorable backup exists before any schema or data-changing operation. Supabase Free projects do not include automatic backups; use manual off-site exports and separately preserve Storage objects.
+- Add spam controls for public forms (server-side rate limits, validation, honeypot/abuse protection), and verify error/404 states.
+- Build sequence remains: Stage 1 design/menu; Stage 2 public pages; Stage 3 auth; Stage 4 dashboard; Stage 5 editor; Stage 6 client site; Stage 7 admin; Stage 8 remaining SHOULD HAVE features.
+- Do not merge PR #2 or deploy production until the user has tested and approved Stage 1.
