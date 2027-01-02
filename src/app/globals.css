@@ -290,3 +290,52 @@ img, video, iframe, canvas, svg {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
 }
+
+/* Semantic theme tokens shared by public UI and upcoming workspace screens */
+:root {
+  --surface: var(--panel);
+  --surface-raised: var(--panel-2);
+  --surface-muted: rgba(255,255,255,.045);
+  --border-subtle: var(--line);
+  --text-secondary: var(--muted);
+  --accent-contrast: #ffffff;
+  --control-height: 46px;
+}
+html.light-mode {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --panel-2: #eef2f8;
+  --text: #172033;
+  --muted: #667085;
+  --line: rgba(23,32,51,.12);
+  --accent: #155eef;
+  --accent-2: #0b4acb;
+  --shadow-card: 0 18px 55px rgba(23,32,51,.09);
+  --surface: #ffffff;
+  --surface-raised: #eef2f8;
+  --surface-muted: rgba(23,32,51,.035);
+  --border-subtle: rgba(23,32,51,.12);
+  --text-secondary: #667085;
+  --accent-contrast: #ffffff;
+}
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), select, textarea) {
+  max-width: 100%;
+}
+:where(button, input, select, textarea) {
+  min-height: var(--control-height);
+}
+:where(button, input, select, textarea):disabled {
+  cursor: not-allowed;
+}
+:where(.card, .panel, .surface-card) {
+  border-color: var(--border-subtle);
+}
+@media (max-width: 760px) {
+  :where(button, input, select, textarea) {
+    min-height: 44px;
+  }
+  body {
+    overflow-x: clip;
+  }
+}
