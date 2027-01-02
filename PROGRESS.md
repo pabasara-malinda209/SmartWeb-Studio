@@ -84,3 +84,115 @@ Updated: 2026-12-28
 - Add spam controls for public forms (server-side rate limits, validation, honeypot/abuse protection), and verify error/404 states.
 - Build sequence remains: Stage 1 design/menu; Stage 2 public pages; Stage 3 auth; Stage 4 dashboard; Stage 5 editor; Stage 6 client site; Stage 7 admin; Stage 8 remaining SHOULD HAVE features.
 - Do not merge PR #2 or deploy production until the user has tested and approved Stage 1.
+
+
+---
+
+## User specification tracker — 2027-01-03
+
+Status meanings: **Done and tested** = implementation and relevant test evidence exist; **Done but not tested** = code is present but real user/live behaviour is not verified; **Not started** = not implemented or not evidenced. A feature is not marked tested merely because a component or route exists.
+
+### MUST HAVE
+
+| Stage | Requirement | Status | Evidence / remaining check |
+|---|---|---|---|
+| 3 | Sign up | Done but not tested | Gmail-only signup action/form exists; live signup not verified. |
+| 3 | Log in | Done but not tested | Login action and confirmation guard exist; live login not verified. |
+| 3 | Log out | Done but not tested | Logout server action exists; live session test pending. |
+| 3 | Forgot password | Not started | No verified password-recovery flow. |
+| 4 | Edit account | Not started | No verified account-edit screen/action. |
+| 4 | Delete account | Not started | No verified account deletion flow or safe confirmation. |
+| 2, 5 | Restaurant template | Not started | Existing homepage demo cards are not selectable working templates. |
+| 2, 5 | Salon template | Not started | No verified working template. |
+| 2, 5 | Shop template | Not started | No verified working template. |
+| 2, 5 | Tuition class template | Not started | No verified working template. |
+| 5 | Add pages | Not started | No verified pages CRUD in current route inventory. |
+| 5 | Edit pages | Not started | No verified pages CRUD in current route inventory. |
+| 5 | Delete pages | Not started | No verified pages CRUD in current route inventory. |
+| 5 | Add categories | Not started | No verified categories CRUD. |
+| 5 | Edit categories | Not started | No verified categories CRUD. |
+| 5 | Delete categories | Not started | No verified categories CRUD. |
+| 5 | Add items | Not started | No verified items CRUD. |
+| 5 | Edit items | Not started | No verified items CRUD. |
+| 5 | Delete items | Not started | No verified items CRUD. |
+| 5 | Logo upload | Not started | No separate, verified logo upload flow. |
+| 5 | Photo upload | Done but not tested | Existing editor image/upload implementation is present; phone and live Storage tests pending. |
+| 5 | Color customization | Done but not tested | Existing editor theme/color controls are present; end-to-end save/publish test pending. |
+| 5, 6 | Preview | Done but not tested | Existing block editor preview is present; responsive and content parity checks pending. |
+| 5, 6 | Publish | Done but not tested | Existing publish flow is present; live public result not re-verified. |
+| 5, 6 | Unpublish | Not started | No verified unpublish flow. |
+| 5 | Auto-save with save status | Not started | Current editor has manual Save and feedback; auto-save is not evidenced. |
+| 6 | Responsive client website | Done but not tested | Existing public website routes/styles exist; full phone testing pending. |
+| 6 | Call button | Not started | No verified public call action. |
+| 6 | WhatsApp button | Not started | No verified public WhatsApp action. |
+| 6 | Contact details | Done but not tested | Existing public content/contact block support exists; end-to-end display not verified. |
+| 5, 6, 7 | Owner-only database access | Done but not tested | RLS is enabled in checked migration definitions; live two-user isolation test is pending. |
+| 6 | Visitors see only published content | Done but not tested | Publish state exists in the app/schema; live anonymous access test is pending. |
+| 6, 8 | Spam limits on forms | Done but not tested | Contact form validation and honeypot are present; server-side rate limiting and abuse tests are not yet evidenced. |
+| 2, 8 | Privacy Policy | Not started | No verified policy page. |
+| 2, 8 | Terms | Not started | No verified terms page. |
+| 8 | Data backup | Done but not tested | Backup approach is documented; a complete restorable database + Storage backup has not been confirmed. |
+| 2, 8 | Error pages | Not started | No verified custom error page. |
+| 2, 8 | 404 page | Not started | No verified custom not-found page. |
+
+### SHOULD HAVE
+
+| Stage | Requirement | Status | Evidence / remaining check |
+|---|---|---|---|
+| 3 | Email verification | Done but not tested | /verify OTP route and guards exist; SMTP/hook/template and live delivery are not configured or tested. |
+| 3 | Google login | Not started | No verified Google OAuth flow. |
+| 5, 6 | Photo compression | Not started | No verified client-side compression flow. |
+| 5 | Reorder items | Not started | Existing block drag-and-drop does not prove item reordering. |
+| 5 | Duplicate items | Not started | No verified item duplication action. |
+| 6 | Sold out label | Not started | No verified item availability label. |
+| 6 | Search | Not started | No verified public site search. |
+| 6 | Map | Not started | No verified map feature. |
+| 6 | Opening hours | Not started | No verified opening-hours editor/display. |
+| 6 | Social links | Not started | No verified social link settings/display. |
+| 6 | Share button | Not started | No verified share action. |
+| 6 | QR code | Not started | No verified QR generation. |
+| 2, 5, 6 | Sinhala / Tamil / English | Not started | Sinhala font is loaded; this is not a complete three-language UI/content system. |
+| 2, 6 | SEO titles | Not started | No verified per-page/site SEO editor. |
+| 2, 6 | SEO descriptions | Not started | No verified per-page/site SEO editor. |
+| 4, 6 | Contact messages in dashboard | Done but not tested | Messages inbox route and implementation exist; live message delivery/display not verified. |
+| 4, 8 | Notifications | Not started | No verified notification delivery or unread state. |
+| 8 | Visitor count | Not started | No verified analytics/counting implementation. |
+| 7 | Admin panel: view users | Not started | No verified admin-only user management. |
+| 7 | Admin panel: view sites | Not started | No verified admin-only site management. |
+| 7 | Admin panel: block abusive sites | Not started | No verified moderation/suspension workflow. |
+| 7 | Admin panel: manage templates | Not started | No verified template management. |
+
+### Stage 1 audit — design system and menu
+
+**Implemented in PR #2 (code present; user phone review still pending):**
+- Noto Sans Sinhala and Manrope loaded with next/font in src/app/layout.tsx.
+- Shared blue design tokens and responsive navigation styles added in src/app/globals.css.
+- Shared marketing header and phone slide-out menu added in src/components/site-header.tsx.
+- Theme toggle control is present on the homepage.
+- Existing app features, auth actions and database files were not intentionally changed in Stage 1.
+- GitHub Actions run 53304572060 passed TypeScript, production build and Custom Code iframe security tests for commit 32b3a219.
+
+**Missing / not yet meeting the full specification:**
+- The theme toggle currently changes local homepage state only; a shared/persistent light-dark theme across public pages, dashboard and editor is not established.
+- The homepage still contains the full templates, features, how-it-works and CTA sections. These need to become separate public pages in Stage 2; current menu anchors are not separate pages.
+- The Templates menu currently points to a homepage anchor, not a dedicated Templates page.
+- The Stage 1 changes do not establish a single consistent design system across existing dashboard, editor, auth and client-site screens; those screens need a stage-by-stage audit and alignment.
+- Loading, empty, success and error states have not been comprehensively audited across the app.
+- No horizontal-scroll, keyboard-accessibility, screen-reader, reduced-motion or real-device phone review evidence is recorded yet.
+- No proof yet that all tap targets meet the intended large-touch-target standard on every existing screen.
+- Existing homepage template cards are illustrative only; they must not be presented as working template selection.
+- The shared header links to /help; verify that route exists and is usable before treating Help as complete.
+- Stage 1 has not been approved by the user and must remain unmerged.
+
+**Stage 1 verification and deployment status:**
+- GitHub Actions run 53304572060: passed for the Stage 1 code commit.
+- Netlify Deploy Preview comments show previews for PR #2, including https://deploy-preview-2--ksoxoaoxoso.netlify.app, https://deploy-preview-2--mellifluous-brioche-b2e257.netlify.app, and https://deploy-preview-2--neon-speculoos-4c4670.netlify.app. These are preview URLs, not production deployments.
+- Cloudflare PR build for commit 624fe52 reported Failed / Not deployed. Do not claim a Cloudflare preview exists.
+- PR #2 remains open and must not be merged or deployed to production without the user's explicit permission.
+- The CI run passed on code commit 32b3a219; the later PROGRESS.md-only commit 624fe52 did not change application code.
+
+### Safety gates and later scope
+- Before Stage 5, inspect live Supabase migration history and compare it with repository migrations; back up database and Storage; verify two-user RLS isolation and anonymous published-only access. Do not change schema/data or run migrations without explicit permission.
+- Existing block editing, drag-and-drop and sandboxed Custom Code are required to be preserved and regression-tested in Stage 5.
+- Later-only items explicitly excluded from current implementation: custom domains, online orders, online payments and paid plans.
+- Never merge a stage or deploy production without the user's explicit permission.
