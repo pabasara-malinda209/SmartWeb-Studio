@@ -63,3 +63,13 @@ Updated: 2026-12-28
 - Per-field size limit: 50 KiB; combined limit: 150 KiB. Server-side validation rejects oversized code.
 - Automated Playwright browser security test checks that the sandboxed code cannot read the parent cookie, localStorage, or parent DOM.
 - Existing non-Custom-Code block save handling remains unchanged.
+
+
+## Premium redesign — Stage 1 (in progress)
+- Started from latest `main` commit `b27f7d1b6df99b5f4e5c43ef06205eeaa8633e40`; no existing application or data files were deleted.
+- Created working branch `redesign/stage-1-design-system-menu`.
+- Added shared responsive marketing navigation with desktop links and a phone slide-out menu.
+- Added Next.js local font loading for Noto Sans Sinhala and Manrope.
+- Began the shared blue design tokens and responsive navigation styles.
+- Build and typecheck are not yet verified. Run the repository CI before marking Stage 1 ready.
+- No changes to Supabase data, authentication actions, or production deployment.
